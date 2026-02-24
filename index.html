@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Camera Test</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: sans-serif;
+      text-align: center;
+    }
+    video {
+      width: 100vw;
+      height: 80vh;
+      object-fit: cover;
+      background: #111;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Simple Camera Test</h2>
+  <video id="video" autoplay playsinline></video>
+  <br>
+  <button onclick="startCamera()">Start Camera</button>
+
+  <script>
+    async function startCamera() {
+      alert("Button pressed");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("getUserMedia NOT supported");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false
+        });
+
+        document.getElementById("video").srcObject = stream;
+        alert("Camera started successfully!");
+      } catch (err) {
+        alert("ERROR: " + err.name + " - " + err.message);
+        console.log(err);
+      }
+    }
+  </script>
+
+</body>
+</html>
